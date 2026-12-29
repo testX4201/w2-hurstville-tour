@@ -4,8 +4,48 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const PAGE = fs.readFileSync(path.join(__dirname, 'index.html'));
+const TEMPLATE = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const PORT = Number(process.env.PORT) || 8080;
+const DEFAULT_HOST = 'placeholder-ymaqepejqa-de.a.run.app';
+const DEFAULT_STEM = 'placeholder-ymaqepejqa-de';
+const DEFAULT_TLD = '.a.run.app';
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[ch]);
+}
+
+function splitHost(host) {
+  const suffix = '.cloud.run';
+  if (host.endsWith(suffix) && host.length > suffix.length) {
+    return { stem: host.slice(0, -suffix.length), tld: suffix };
+  }
+  const dot = host.indexOf('.');
+  if (dot > 0 && dot < host.length - 1) {
+    return { stem: host.slice(0, dot), tld: host.slice(dot) };
+  }
+  return { stem: host, tld: '' };
+}
+
+function renderPage(req) {
+  const requestHost = String(req.headers.host || '').split(':')[0].toLowerCase();
+  const host = /^[a-z0-9.-]+$/.test(requestHost) && requestHost.length < 254
+    ? requestHost
+    : DEFAULT_HOST;
+  const { stem, tld } = splitHost(host);
+
+  return TEMPLATE
+    .replaceAll(DEFAULT_HOST, escapeHtml(host))
+    .replace(
+      `<span id="stem">${DEFAULT_STEM}</span><span class="tld" id="tld">${DEFAULT_TLD}</span>`,
+      `<span id="stem">${escapeHtml(stem)}</span><span class="tld" id="tld">${escapeHtml(tld)}</span>`,
+    );
+}
 
 const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -34,16 +74,17 @@ const server = http.createServer((req, res) => {
     return res.end(body);
   }
 
+  const page = Buffer.from(renderPage(req));
   res.writeHead(200, {
     'Content-Type': 'text/html; charset=utf-8',
-    'Content-Length': PAGE.length,
+    'Content-Length': page.length,
     'Cache-Control': 'no-cache',
   });
 
   if (req.method === 'HEAD') {
     return res.end();
   }
-  res.end(PAGE);
+  res.end(page);
 });
 
 server.listen(PORT, '0.0.0.0', () => {
