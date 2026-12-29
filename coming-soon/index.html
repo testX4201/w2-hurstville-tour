@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="placeholder-ymaqepejqa-de.a.run.app — Coming soon." />
+  <title>placeholder-ymaqepejqa-de.a.run.app</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f6f5f2;
+      --ink: #161614;
+      --ink-secondary: #5c5b56;
+      --ink-muted: #8a8880;
+      --rule: #dedcd5;
+      --surface-hover: #eceae3;
+      --surface-active: #e2dfd6;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111110;
+        --ink: #efede8;
+        --ink-secondary: #a19f98;
+        --ink-muted: #6e6c66;
+        --rule: #262522;
+        --surface-hover: #1a1a18;
+        --surface-active: #23221f;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .frame {
+      min-height: 100svh;
+      width: 100%;
+      padding: clamp(1.5rem, 3.2vw, 2.75rem);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: clamp(2rem, 6vh, 5rem);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .wordmark {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .state {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 11.5vw, 10.5rem);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+      word-break: break-word;
+      max-width: 100%;
+    }
+
+    .tld {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .subline {
+      margin-top: clamp(1.25rem, 2.8vw, 2.25rem);
+      max-width: 34rem;
+      font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      color: var(--ink-secondary);
+    }
+
+    footer {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .host-meta {
+      font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      letter-spacing: -0.01em;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 120ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--ink-muted);
+    }
+
+    .copy-btn:active {
+      background-color: var(--surface-active);
+      transform: scale(0.985);
+    }
+
+    .copy-btn:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .enter {
+        opacity: 0;
+        transform: translateY(10px);
+        animation: rise 560ms var(--ease-out) forwards;
+      }
+      .enter-delay {
+        animation-delay: 80ms;
+      }
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    @media (max-width: 640px) {
+      .frame {
+        padding: 1.25rem;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 13.5vw, 4.25rem);
+        letter-spacing: -0.04em;
+      }
+      .tld {
+        display: block;
+        font-size: 0.62em;
+        margin-top: 0.1em;
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <span class="wordmark" id="wordmark">placeholder-ymaqepejqa-de.a.run.app</span>
+      <span class="state">Coming soon</span>
+    </header>
+
+    <main>
+      <h1 class="enter" id="headline"><span id="stem">placeholder-ymaqepejqa-de</span><span class="tld" id="tld">.a.run.app</span></h1>
+      <p class="subline enter enter-delay">This address is reserved. Nothing is published here yet.</p>
+    </main>
+
+    <footer>
+      <span class="host-meta" id="hostname">placeholder-ymaqepejqa-de.a.run.app</span>
+      <button class="copy-btn" id="copy-address" type="button" aria-live="polite">Copy address</button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const host = window.location.hostname;
+      if (host) {
+        const suffix = '.cloud.run';
+        let stem = host;
+        let tld = '';
+        if (host.endsWith(suffix) && host.length > suffix.length) {
+          stem = host.slice(0, -suffix.length);
+          tld = suffix;
+        } else {
+          const i = host.indexOf('.');
+          if (i > 0 && i < host.length - 1) {
+            stem = host.slice(0, i);
+            tld = host.slice(i);
+          }
+        }
+        const wordmark = document.getElementById('wordmark');
+        const stemEl = document.getElementById('stem');
+        const tldEl = document.getElementById('tld');
+        const hostnameEl = document.getElementById('hostname');
+        if (wordmark) wordmark.textContent = host;
+        if (stemEl) stemEl.textContent = stem;
+        if (tldEl) tldEl.textContent = tld;
+        if (hostnameEl) hostnameEl.textContent = host;
+        document.title = host;
+      }
+
+      const btn = document.getElementById('copy-address');
+      if (btn) {
+        let timer;
+        btn.addEventListener('click', async () => {
+          const url = window.location.origin;
+          try {
+            await navigator.clipboard.writeText(url);
+            btn.textContent = 'Copied';
+          } catch {
+            btn.textContent = url;
+          }
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            btn.textContent = 'Copy address';
+          }, 1800);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

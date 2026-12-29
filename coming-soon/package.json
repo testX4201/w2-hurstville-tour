@@ -1,0 +1,13 @@
+{
+  "name": "w2-coming-soon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reserved-address coming-soon page for W2 Education domains",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
