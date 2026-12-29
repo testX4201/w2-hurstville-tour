@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#112747">
+  <title>W&sup2; Education &middot; Hurstville | Level 7</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="vendor/manrope.woff2" crossorigin>
+  <link rel="stylesheet" href="tour.css">
+  <script type="module" src="tour.js?v=3"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 6.8-2.5 6.4 2.8L22 2.8v16l-6.8 2.5-6.4-2.8L2 21zM8.8 2.8v15.4m6.4-12.8v15.4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M8.5 3H3v5.5m12.5-5.5H21v5.5M3 15.5V21h5.5m7 0H21v-5.5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M9.2 9a2.85 2.85 0 1 1 4.9 2c-1.5 1.35-2.1 1.3-2.1 2.65M12 17v.1"/></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="5.7" y="2" width="12.6" height="20" rx="6.3"/><path d="M12 6v3.6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.7v14.6c0 .7.8 1.2 1.4.8L20 12.8a1 1 0 0 0 0-1.6L8.4 3.9c-.6-.4-1.4.1-1.4.8z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="door" viewBox="0 0 24 24"><path d="M6 20V4h12v16m-15 0h18M6 4l8-2v20l-8-2m5-8h.3"/></symbol>
+  </svg>
+
+  <main id="tour" inert>
+    <canvas id="campus" tabindex="0" aria-label="Three-dimensional campus. Move with W A S D or the joystick. Hold Shift to sprint. Drag to look around."></canvas>
+    <header>
+      <div class="identity surface">
+        <img src="assets/mark.svg" alt="W&sup2; Education">
+        <div><small>Hurstville <i>/</i> Level 7</small><strong id="location" aria-live="polite">Reception</strong></div>
+      </div>
+      <nav aria-label="Visit controls">
+        <button id="planButton" class="surface" aria-label="Floor plan" title="Floor plan (M)">
+          <svg><use href="#map"/></svg><span>Floor plan</span><kbd>M</kbd>
+        </button>
+        <button id="helpButton" class="round surface" aria-label="How to explore" title="How to explore (?)"><svg><use href="#help"/></svg></button>
+        <button id="fullscreen" class="round surface" aria-label="Full screen" title="Full screen (F)"><svg><use href="#expand"/></svg></button>
+      </nav>
+    </header>
+
+    <div id="aim" hidden></div>
+    <button id="retryRooms" class="surface" hidden>Some rooms could not load. Try again</button>
+    <button id="interact" hidden><svg><use href="#door"/></svg><span></span><kbd>E</kbd></button>
+    <p id="notice" role="status" hidden></p>
+    <footer>
+      <div id="controls">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+        <span><kbd>Shift</kbd> Sprint</span>
+        <span><svg><use href="#mouse"/></svg>Drag to look</span>
+        <span><kbd>E</kbd> Door</span>
+      </div>
+      <div id="joystick" aria-label="Drag to walk, past the ring to sprint"><div></div></div>
+      <div id="guide">
+        <button id="playButton" aria-label="Guided walk to Room 4" title="Guided walk from reception to Room 4">
+          <svg><use href="#play"/></svg><span>Walk to Room 4</span>
+        </button>
+        <button id="stopButton" aria-label="End guided walk" title="End guided walk" hidden><svg><use href="#close"/></svg></button>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="planDialog" aria-labelledby="planTitle">
+    <div class="dialogHead">
+      <div><small>Hurstville <i>/</i> Level 7</small><h1 id="planTitle">Floor plan</h1></div>
+      <button class="round dismiss" aria-label="Close floor plan"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="planImage">
+      <img alt="Floor layout with the entrance at reception and classrooms on the north and east sides">
+      <div id="pins"></div>
+      <div id="here" aria-hidden="true"></div>
+    </div>
+    <div id="mobilePlaces"></div>
+    <div class="legend">
+      <span><b></b><span id="current"></span></span>
+      <span>Choose a location to go there</span>
+    </div>
+  </dialog>
+
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialogHead">
+      <div><small>Hurstville <i>/</i> Level 7</small><h1 id="helpTitle">How to explore</h1></div>
+      <button class="round dismiss" aria-label="Close controls"><svg><use href="#close"/></svg></button>
+    </div>
+    <dl class="desktop">
+      <div><dt>Walk</dt><dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys</dd></div>
+      <div><dt>Sprint</dt><dd>Hold <kbd>Shift</kbd> while moving</dd></div>
+      <div><dt>Look around</dt><dd>Drag or press <kbd>L</kbd> for mouse look</dd></div>
+      <div><dt>Open or close a door</dt><dd>Click it or press <kbd>E</kbd> nearby</dd></div>
+      <div><dt>Floor plan</dt><dd><kbd>M</kbd></dd></div>
+      <div><dt>Return to reception</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>Leave mouse look</dt><dd><kbd>Esc</kbd></dd></div>
+    </dl>
+    <dl class="mobile">
+      <div><dt>Walk</dt><dd>Drag the left joystick</dd></div>
+      <div><dt>Sprint</dt><dd>Drag beyond the joystick ring</dd></div>
+      <div><dt>Look around</dt><dd>Swipe across the scene</dd></div>
+      <div><dt>Use a door</dt><dd>Step close and tap it</dd></div>
+      <div><dt>Jump to a room</dt><dd>Open the floor plan</dd></div>
+    </dl>
+    <p>The guided walk starts at reception. Move or look around at any time to take over.</p>
+    <button class="action dismiss">Keep exploring</button>
+  </dialog>
+
+  <section id="load" role="status">
+    <img src="assets/mark.svg" alt="W&sup2; Education">
+    <small>Hurstville <i>/</i> Level 7</small>
+    <progress max="1" value=".01"></progress>
+    <p>Preparing the campus</p>
+    <button class="action" id="retry" hidden>Try again</button>
+  </section>
+</body>
+</html>
