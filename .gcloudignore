@@ -1,3 +1,4 @@
 .git
 .gcloudignore
 README.md
+deploy.sh
